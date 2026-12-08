@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
+const mongoose = require('mongoose');
 const guestRoutes = require('./routes/guestRoutes');
 const roomRoutes = require('./routes/roomRoutes');
 const { isAllowedOrigin } = require('./lib/origins');
@@ -33,9 +34,13 @@ const limiter = rateLimit({
   message: { message: 'Too many requests, please try again later.' }
 });
 
-app.use('/api/', limiter);
+app.get('/api/health', (req, res) => res.set('Cache-Control', 'no-store').json({ ok: true }));
+app.get('/api/ready', (req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.set('Cache-Control', 'no-store').status(ready ? 200 : 503).json({ ready });
+});
 
-app.get('/api/health', (req, res) => res.json({ ok: true }));
+app.use('/api/', limiter);
 app.use('/api/guest', guestRoutes);
 app.use('/api/rooms', roomRoutes);
 

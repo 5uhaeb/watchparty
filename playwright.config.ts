@@ -28,7 +28,7 @@ export default defineConfig({
   webServer: [
     {
       command: 'npm --prefix backend run start',
-      url: `${backendURL}/api/health`,
+      url: `${backendURL}/api/ready`,
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
       env: {

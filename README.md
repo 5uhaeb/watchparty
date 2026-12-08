@@ -67,7 +67,7 @@ Unit tests cover presence/reconnect, permissions, rate limits, guest signatures,
 
 ## Deployment
 
-Deploy `frontend/` on Vercel as Next.js with its build-time variables. Deploy `backend/` on Render using `npm ci` and `npm start`, or use the root Dockerfile/blueprint for the backend. Set `NODE_ENV=production`, `CLIENT_URL`, `MONGODB_URI` and `GUEST_JWT_SECRET`; `/api/health` is process liveness. Use one backend instance until presence and Socket.IO state can be shared.
+Deploy `frontend/` on Vercel as Next.js with its build-time variables. Deploy `backend/` on Render using `npm ci` and `npm start`, or use the root Dockerfile/blueprint for the backend. Set `NODE_ENV=production`, `CLIENT_URL`, `MONGODB_URI` and `GUEST_JWT_SECRET`. Use `/api/health` for process liveness and scheduled pings. Render checks `/api/ready`, which returns HTTP 503 until Mongoose has a MongoDB connection. Use one backend instance until presence and Socket.IO state can be shared.
 
 The separate Janus Docker service is optional. See [its setup](audio-server/README.md) for local ports and relay requirements: a reachable WebSocket does not prove media connectivity, especially on a host without exposed UDP ports. Janus WebSocket URLs use the service root, without `/janus`.
 
