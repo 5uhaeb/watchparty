@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 import { io, Socket } from 'socket.io-client';
 
-const backendURL = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://127.0.0.1:5000';
+const backendURL = `http://127.0.0.1:${process.env.E2E_BACKEND_PORT || 5000}`;
 
 test.use({ launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } });
 
